@@ -5,78 +5,323 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Truth Christian Clothing — Coming Soon</title>
   <meta name="description" content="Faith-first clothing for women who wear their beliefs boldly. Join the waitlist for early access and an exclusive launch discount." />
+
+  <!-- Open Graph (for link previews on Instagram etc.) -->
   <meta property="og:title" content="Truth Christian Clothing — Coming Soon" />
   <meta property="og:description" content="Join the waitlist. Journal readers get early access + an exclusive launch discount." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://scruge1.github.io/truth-clothing" />
+
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
     :root {
       --stone:     #BDB09A;
       --stone-mid: #9A9082;
       --stone-dk:  #6B6355;
+      --off-white: #F7F5F2;
       --white:     #FFFFFF;
     }
-    html, body { height: 100%; font-family: 'Georgia', 'Times New Roman', serif; background: var(--white); color: var(--stone-dk); }
-    .page { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 24px 48px; text-align: center; }
-    .logo-wordmark { font-family: 'Georgia', serif; font-size: clamp(28px, 8vw, 52px); font-weight: 400; letter-spacing: 0.30em; color: var(--stone); text-transform: uppercase; }
-    .logo-sub { font-size: clamp(10px, 2.5vw, 13px); letter-spacing: 0.45em; color: var(--stone-mid); margin-top: 8px; text-transform: uppercase; }
-    .divider { width: 60px; height: 1px; background: var(--stone); margin: 28px auto; opacity: 0.5; }
-    .tagline { font-style: italic; font-size: clamp(15px, 3.5vw, 19px); color: var(--stone-mid); line-height: 1.6; max-width: 420px; }
-    .body { margin-top: 24px; font-size: clamp(13px, 3vw, 15px); color: var(--stone-dk); line-height: 1.75; max-width: 380px; }
-    .form-wrap { margin-top: 36px; width: 100%; max-width: 380px; }
-    form { display: flex; flex-direction: column; gap: 12px; }
-    input[type="email"], input[type="text"] { width: 100%; padding: 13px 16px; border: 1px solid var(--stone); border-radius: 2px; font-family: inherit; font-size: 14px; color: var(--stone-dk); background: var(--white); outline: none; letter-spacing: 0.02em; }
-    input::placeholder { color: var(--stone); letter-spacing: 0.05em; }
-    input:focus { border-color: var(--stone-dk); }
-    button[type="submit"] { padding: 14px; background: var(--stone); color: var(--white); border: none; border-radius: 2px; font-family: inherit; font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; }
-    button[type="submit"]:hover { background: var(--stone-dk); }
-    .form-note { margin-top: 10px; font-size: 11px; color: var(--stone-mid); letter-spacing: 0.04em; }
-    .success-msg { display: none; margin-top: 16px; font-style: italic; color: var(--stone-mid); font-size: 14px; }
-    .social { margin-top: 40px; display: flex; gap: 24px; align-items: center; justify-content: center; flex-wrap: wrap; }
-    .social a { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone-mid); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s, color 0.2s; }
-    .social a:hover { color: var(--stone-dk); border-bottom-color: var(--stone); }
-    footer { margin-top: 48px; font-size: 11px; color: var(--stone); letter-spacing: 0.04em; }
+
+    html, body {
+      height: 100%;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: var(--white);
+      color: var(--stone-dk);
+    }
+
+    /* ── Layout ───────────────────────────────────────────────────── */
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 24px 48px;
+      text-align: center;
+    }
+
+    /* ── Logo ─────────────────────────────────────────────────────── */
+    .logo-wrap {
+      margin-bottom: 32px;
+    }
+
+    .logo-wordmark {
+      font-family: 'Georgia', serif;
+      font-size: clamp(28px, 8vw, 52px);
+      font-weight: 400;
+      letter-spacing: 0.30em;
+      color: var(--stone);
+      text-transform: uppercase;
+    }
+
+    .logo-cross {
+      display: inline-block;
+      margin-left: 4px;
+      font-size: 0.85em;
+      line-height: 1;
+      vertical-align: middle;
+      color: var(--stone);
+      /* Draws a cross using CSS */
+      position: relative;
+      width: 0.5em;
+      height: 0.85em;
+    }
+
+    .logo-sub {
+      font-size: clamp(10px, 2.5vw, 13px);
+      letter-spacing: 0.45em;
+      color: var(--stone-mid);
+      margin-top: 8px;
+      text-transform: uppercase;
+    }
+
+    /* ── Divider ──────────────────────────────────────────────────── */
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: var(--stone);
+      margin: 28px auto;
+      opacity: 0.5;
+    }
+
+    /* ── Tagline ──────────────────────────────────────────────────── */
+    .tagline {
+      font-style: italic;
+      font-size: clamp(15px, 3.5vw, 19px);
+      color: var(--stone-mid);
+      line-height: 1.6;
+      max-width: 420px;
+    }
+
+    /* ── Body copy ────────────────────────────────────────────────── */
+    .body {
+      margin-top: 24px;
+      font-size: clamp(13px, 3vw, 15px);
+      color: var(--stone-dk);
+      line-height: 1.75;
+      max-width: 380px;
+    }
+
+    /* ── Form ─────────────────────────────────────────────────────── */
+    .form-wrap {
+      margin-top: 36px;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    input[type="email"],
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1px solid var(--stone);
+      border-radius: 2px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--stone-dk);
+      background: var(--white);
+      outline: none;
+      letter-spacing: 0.02em;
+    }
+
+    input[type="email"]::placeholder,
+    input[type="text"]::placeholder {
+      color: var(--stone);
+      letter-spacing: 0.05em;
+    }
+
+    input[type="email"]:focus,
+    input[type="text"]:focus {
+      border-color: var(--stone-dk);
+    }
+
+    button[type="submit"] {
+      padding: 14px;
+      background: var(--stone);
+      color: var(--white);
+      border: none;
+      border-radius: 2px;
+      font-family: inherit;
+      font-size: 12px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button[type="submit"]:hover {
+      background: var(--stone-dk);
+    }
+
+    .form-note {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--stone-mid);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Success state ────────────────────────────────────────────── */
+    .success-msg {
+      display: none;
+      margin-top: 16px;
+      font-style: italic;
+      color: var(--stone-mid);
+      font-size: 14px;
+    }
+
+    /* ── Social links ─────────────────────────────────────────────── */
+    .social {
+      margin-top: 40px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .social a {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--stone-mid);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .social a:hover {
+      color: var(--stone-dk);
+      border-bottom-color: var(--stone);
+    }
+
+    /* ── Footer ───────────────────────────────────────────────────── */
+    footer {
+      margin-top: 48px;
+      font-size: 11px;
+      color: var(--stone);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Responsive ───────────────────────────────────────────────── */
+    @media (max-width: 480px) {
+      .page { padding: 48px 20px 36px; }
+    }
   </style>
 </head>
 <body>
+
 <main class="page">
+
+  <!-- Logo -->
   <div class="logo-wrap">
-    <div class="logo-wordmark">TRUTH&nbsp;&#x271D;</div>
+    <!-- If you have the logo image hosted, swap this for:
+         <img src="truth_logo.png" alt="Truth Christian Clothing" style="width:220px;" />
+    -->
+    <div class="logo-wordmark">TRUTH&nbsp;†</div>
     <div class="logo-sub">Christian Clothing</div>
   </div>
+
   <div class="divider"></div>
-  <p class="tagline">Faith-first clothing for women<br />who wear their beliefs boldly.</p>
-  <p class="body">We're almost here. As a journal reader,<br />you're first in line &mdash; join the waitlist for<br /><strong>early access and an exclusive launch discount.</strong></p>
+
+  <!-- Tagline -->
+  <p class="tagline">
+    Faith-first clothing for women<br />who wear their beliefs boldly.
+  </p>
+
+  <!-- Body copy -->
+  <p class="body">
+    We're almost here. As a journal reader,<br />
+    you're first in line — join the waitlist for<br />
+    <strong>early access and an exclusive launch discount.</strong>
+  </p>
+
+  <!-- Waitlist form — Formspree (no backend needed) -->
+  <!-- Replace YOUR_FORM_ID with your Formspree form ID after signup at formspree.io -->
   <div class="form-wrap">
-    <form id="waitlist-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+    <form
+      id="waitlist-form"
+      action="https://script.google.com/macros/s/AKfycbwsjYTzIU7_j_0E_Flk_m93tiP5xyJFnMA_IlhoFdv5oCl-p7uNa9P-Btu9QHlADL2w/exec"
+      method="POST"
+    >
       <input type="hidden" name="_subject" value="Truth Clothing — Waitlist Signup" />
       <input type="hidden" name="source" value="journal-qr" />
-      <input type="text" name="name" placeholder="First name" required autocomplete="given-name" />
-      <input type="email" name="email" placeholder="Email address" required autocomplete="email" />
+
+      <input
+        type="text"
+        name="name"
+        placeholder="First name"
+        required
+        autocomplete="given-name"
+      />
+      <input
+        type="email"
+        name="email"
+        placeholder="Email address"
+        required
+        autocomplete="email"
+      />
       <button type="submit">Join the Waitlist</button>
     </form>
+
     <p class="form-note">No spam. Just early access when we launch.</p>
-    <p class="success-msg" id="success-msg">You're on the list! We'll be in touch.</p>
+    <p class="success-msg" id="success-msg">
+      You're on the list! We'll be in touch.
+    </p>
   </div>
+
+  <!-- Social links -->
   <div class="social">
-    <a href="https://instagram.com/truth.christianclothing" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://tiktok.com/@truth.christianclothing" target="_blank" rel="noopener">TikTok</a>
-    <a href="mailto:truthchristianclothingbrand@gmail.com">Email Us</a>
+    <a href="https://instagram.com/truth.christianclothing" target="_blank" rel="noopener">
+      Instagram
+    </a>
+    <a href="https://tiktok.com/@truth.christianclothing" target="_blank" rel="noopener">
+      TikTok
+    </a>
+    <a href="mailto:truthchristianclothingbrand@gmail.com">
+      Email Us
+    </a>
   </div>
-  <footer>&copy; 2026 Truth Christian Clothing</footer>
+
+  <footer>
+    &copy; 2026 Truth Christian Clothing
+  </footer>
+
 </main>
+
 <script>
+  // Intercept form submit to show success message instead of navigating away
   const form = document.getElementById('waitlist-form');
   const successMsg = document.getElementById('success-msg');
+
   form.addEventListener('submit', async function(e) {
     e.preventDefault();
     const data = new FormData(form);
+
     try {
-      const res = await fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
-      if (res.ok) { form.style.display = 'none'; successMsg.style.display = 'block'; } else { form.submit(); }
-    } catch { form.submit(); }
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (res.ok) {
+        form.style.display = 'none';
+        successMsg.style.display = 'block';
+      } else {
+        // fallback: submit normally
+        form.submit();
+      }
+    } catch {
+      form.submit();
+    }
   });
 </script>
+
 </body>
 </html>
